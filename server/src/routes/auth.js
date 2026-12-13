@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const User = require('../models/User');
 const Company = require('../models/Company');
 const { auth, signToken } = require('../middleware/auth');

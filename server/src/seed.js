@@ -1,5 +1,5 @@
 // Demo data. `npm run seed` wipes and reloads; SEED_ON_START=true loads it only when the database is empty.
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const User = require('./models/User');
