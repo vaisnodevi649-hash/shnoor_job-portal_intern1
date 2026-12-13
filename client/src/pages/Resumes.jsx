@@ -26,13 +26,13 @@ function Analysis({ a, onAddSkills }) {
       <div>
         <p className="label">Sections</p>
         <div className="flex flex-wrap gap-1.5">
-          {Object.entries(a.sections).map(([k, ok]) => <span key={k} className={`chip capitalize ${ok ? '!bg-emerald-100 !text-emerald-700' : '!bg-rose-50 !text-rose-600'}`}>{ok ? '✓' : '✗'} {k}</span>)}
+          {Object.entries(a.sections).map(([k, ok]) => <span key={k} className={`chip capitalize ${ok ? '!bg-emerald-100 !text-emerald-700' : '!bg-rose-50 !text-rose-600'}`}>{k}: {ok ? 'found' : 'missing'}</span>)}
         </div>
       </div>
       {a.suggestions.length > 0 && (
         <div>
           <p className="label">How to improve</p>
-          <ul className="space-y-1 text-sm">{a.suggestions.map((s, i) => <li key={i}>💡 {s}</li>)}</ul>
+          <ol className="list-decimal space-y-1 pl-5 text-sm marker:font-semibold marker:text-amber-600">{a.suggestions.map((s, i) => <li key={i}>{s}</li>)}</ol>
         </div>
       )}
     </div>
@@ -118,7 +118,7 @@ export default function Resumes() {
         <div className="card divide-y divide-slate-100 p-0 dark:divide-slate-800">
           {list.map((r) => (
             <div key={r._id} className="flex flex-wrap items-center gap-3 p-4">
-              <span className="text-2xl">{r.mimetype === 'application/pdf' ? '📕' : '📘'}</span>
+              <span className={`w-14 border py-1 text-center text-xs font-bold ${r.mimetype === 'application/pdf' ? 'border-rose-300 text-rose-700' : 'border-sky-300 text-sky-700'}`}>{r.mimetype === 'application/pdf' ? 'PDF' : 'DOCX'}</span>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{r.originalName} {r.isPrimary && <span className="chip ml-1">Primary</span>}</p>
                 <p className="muted text-xs">{Math.round(r.size / 1024)} KB · uploaded {ago(r.uploadedAt)}</p>

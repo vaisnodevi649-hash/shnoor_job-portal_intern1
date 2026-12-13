@@ -1,4 +1,3 @@
-// Direct messages and notifications.
 const router = require('express').Router();
 const mongoose = require('mongoose');
 const Message = require('../models/Message');
@@ -26,7 +25,6 @@ router.patch('/notifications/:id/read', wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 
-// One row per person you've talked to, with the last message and unread count.
 router.get('/conversations', wrap(async (req, res) => {
   const me = new mongoose.Types.ObjectId(String(req.user._id));
   const rows = await Message.aggregate([

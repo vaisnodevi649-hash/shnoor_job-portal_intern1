@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api, { errMsg, ago } from '../api';
-import { Spinner, Logo, Stars, JobCard, Empty } from '../components/ui';
+import { Spinner, Stars, JobCard, Empty } from '../components/ui';
 import { useApp } from '../context';
 import { ReportButton } from './JobDetail';
 
@@ -20,12 +20,11 @@ export function Companies() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((c) => (
             <Link key={c._id} to={`/companies/${c._id}`} className="card flex gap-4 transition hover:border-indigo-400">
-              <Logo src={c.logo} name={c.name} />
               <div className="min-w-0">
                 <p className="font-semibold">{c.name}</p>
                 <p className="muted">{c.industry || 'Company'} · {c.location || '—'}</p>
                 <div className="mt-1 flex items-center gap-2 text-sm">
-                  {c.rating ? <><Stars value={c.rating} /> <span>{c.rating}</span></> : <span className="muted">No reviews yet</span>}
+                  {c.rating ? <Stars value={c.rating} /> : <span className="muted">No reviews yet</span>}
                 </div>
                 <p className="mt-1 text-sm font-medium text-indigo-600">{c.openJobs} open job{c.openJobs === 1 ? '' : 's'}</p>
               </div>
@@ -63,12 +62,11 @@ export function CompanyDetail() {
   return (
     <div className="space-y-6">
       <div className="card flex flex-wrap items-center gap-5">
-        <Logo src={c.logo} name={c.name} size="h-20 w-20" />
         <div className="flex-1">
           <h1 className="text-2xl font-bold">{c.name}</h1>
           <p className="muted">{[c.industry, c.location, c.size && `${c.size} employees`, c.founded && `Founded ${c.founded}`].filter(Boolean).join(' · ')}</p>
           <div className="mt-1 flex items-center gap-2">
-            {data.rating ? <><Stars value={data.rating} /><span className="text-sm">{data.rating} ({data.reviewCount} reviews)</span></> : <span className="muted">No reviews yet</span>}
+            {data.rating ? <><Stars value={data.rating} /><span className="muted">from {data.reviewCount} review{data.reviewCount === 1 ? "" : "s"}</span></> : <span className="muted">No reviews yet</span>}
           </div>
           {c.website && <a href={c.website} target="_blank" rel="noreferrer" className="link text-sm">{c.website}</a>}
         </div>

@@ -1,4 +1,3 @@
-// Admin panel and recruiter analytics.
 const router = require('express').Router();
 const User = require('../models/User');
 const Job = require('../models/Job');
@@ -28,7 +27,6 @@ async function perDay(Model, match, n = 14) {
   return lastDays(n).map((d) => ({ date: d.slice(5), count: map[d] || 0 }));
 }
 
-// ---- Recruiter analytics ----
 router.get('/analytics', requireRole('recruiter'), wrap(async (req, res) => {
   const me = req.user._id;
   const jobs = await Job.find({ recruiter: me }).select('title status views').lean();
@@ -64,7 +62,6 @@ router.get('/analytics', requireRole('recruiter'), wrap(async (req, res) => {
   });
 }));
 
-// ---- Admin ----
 const admin = requireRole('admin');
 const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -125,7 +122,6 @@ router.get('/applications', admin, wrap(async (req, res) => {
 
 router.get('/reports', admin, wrap(async (req, res) => {
   const reports = await Report.find().sort({ status: 1, createdAt: -1 }).limit(200).populate('reporter', 'name email').lean();
-  // Attach a short preview of what was reported.
   const lookups = { job: [Job, 'title'], review: [Review, 'comment'], company: [Company, 'name'], user: [User, 'name'] };
   for (const r of reports) {
     const [Model, field] = lookups[r.targetType];
@@ -135,7 +131,6 @@ router.get('/reports', admin, wrap(async (req, res) => {
   res.json(reports);
 }));
 
-// status: resolved | dismissed. removeContent: true deletes what was reported.
 router.patch('/reports/:id', admin, wrap(async (req, res) => {
   const report = await Report.findById(req.params.id);
   if (!report) return res.status(404).json({ message: 'Report not found' });

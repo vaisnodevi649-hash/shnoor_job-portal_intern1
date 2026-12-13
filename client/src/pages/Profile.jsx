@@ -5,7 +5,6 @@ import { useApp } from '../context';
 
 const CATEGORIES = ['Software Development', 'Marketing', 'Finance', 'HR', 'Design', 'Data Science'];
 
-// Editable list of small records, e.g. education entries.
 function ListEditor({ title, items, onChange, fields, empty }) {
   const update = (i, k, v) => onChange(items.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
   return (
@@ -110,7 +109,7 @@ export default function Profile() {
             <div className="flex flex-wrap gap-2">
               {opts.map((o) => {
                 const on = (p.preferences[k] || []).includes(o);
-                return <button type="button" key={o} onClick={() => togglePref(k, o)} className={`rounded-full border px-3 py-1 text-sm ${on ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'border-slate-300 dark:border-slate-700'}`}>{o}</button>;
+                return <button type="button" key={o} onClick={() => togglePref(k, o)} className={`border px-3 py-1 text-sm font-medium ${on ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'border-slate-300 dark:border-slate-700'}`}>{o}</button>;
               })}
             </div>
           </div>

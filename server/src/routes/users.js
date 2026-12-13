@@ -50,7 +50,6 @@ router.put('/me', auth, wrap(async (req, res) => {
   res.json({ user, completion: profileCompletion(user) });
 }));
 
-// ---- Resumes ----
 router.get('/me/resumes', auth, requireRole('seeker'), (req, res) => res.json(req.user.toSafe().resumes));
 
 router.post('/me/resumes', auth, requireRole('seeker'), upload.single('resume'), wrap(async (req, res) => {
@@ -106,7 +105,6 @@ router.get('/me/resumes/:rid/analysis', auth, requireRole('seeker'), wrap(async 
   res.json(analyzeResume(r.text));
 }));
 
-// Download: the owner, a recruiter the seeker applied to, or an admin.
 router.get('/:userId/resumes/:rid/file', auth, wrap(async (req, res) => {
   const owner = await User.findById(req.params.userId);
   const r = owner && owner.resumes.id(req.params.rid);
@@ -120,7 +118,6 @@ router.get('/:userId/resumes/:rid/file', auth, wrap(async (req, res) => {
   res.download(file, r.originalName);
 }));
 
-// ---- Saved jobs ----
 router.get('/me/saved', auth, requireRole('seeker'), wrap(async (req, res) => {
   const jobs = await Job.find({ _id: { $in: req.user.savedJobs } }).populate('company', 'name logo location');
   res.json(jobs);
@@ -138,7 +135,6 @@ router.post('/me/saved/:jobId', auth, requireRole('seeker'), wrap(async (req, re
   res.json({ saved: !has, savedJobs: req.user.savedJobs });
 }));
 
-// ---- Seeker dashboard ----
 router.get('/me/dashboard', auth, requireRole('seeker'), wrap(async (req, res) => {
   const { user, candidate } = await loadCandidate(req.user._id);
   const [applications, saved, interviews, jobs] = await Promise.all([
@@ -158,7 +154,6 @@ router.get('/me/dashboard', auth, requireRole('seeker'), wrap(async (req, res) =
   res.json({ completion: profileCompletion(user.toSafe()), recommended, applications, saved, interviews, statusCounts });
 }));
 
-// Public profile, shown to recruiters reviewing an applicant.
 router.get('/:id', auth, wrap(async (req, res) => {
   const u = await User.findById(req.params.id);
   if (!u) return res.status(404).json({ message: 'User not found' });

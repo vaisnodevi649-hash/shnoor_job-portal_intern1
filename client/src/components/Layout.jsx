@@ -29,9 +29,9 @@ function Bell() {
 
   return (
     <div className="relative">
-      <button onClick={() => setOpen(!open)} className="relative rounded-lg p-2 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Notifications">
-        <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 11-6 0" /></svg>
-        {unread > 0 && <span className="absolute -right-0.5 -top-0.5 rounded-full bg-rose-500 px-1.5 text-[10px] font-bold text-white">{unread}</span>}
+      <button onClick={() => setOpen(!open)} className="relative border border-slate-200 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider hover:border-slate-900 dark:border-white/15 dark:hover:border-white" aria-label="Notifications">
+        Alerts
+        {unread > 0 && <span className="ml-1.5 bg-amber-400 px-1.5 text-[10px] font-bold text-stone-900">{unread}</span>}
       </button>
       {open && (
         <div className="card absolute right-0 z-30 mt-2 w-80 p-0">
@@ -66,21 +66,21 @@ export default function Layout() {
   const [menu, setMenu] = useState(false);
   const nav = useNavigate();
   const links = LINKS[user?.role || 'guest'];
-  const linkCls = ({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+  const linkCls = ({ isActive }) => `border-b-2 px-3 py-[22px] text-sm font-medium transition ${isActive ? 'border-indigo-600 text-slate-900 dark:text-white' : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'}`;
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/80 backdrop-blur-md dark:border-white/10 dark:bg-slate-950/80">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
           <Link to="/" className="flex items-center gap-2 text-lg font-bold text-indigo-600">
-            <img src="/favicon.svg" alt="" className="h-7 w-7" /> HireHub
+            <span className="tracking-tight text-slate-900 dark:text-white">Shnoor <span className="text-indigo-600">Job Portal</span></span>
           </Link>
           <nav className="hidden flex-1 items-center gap-1 lg:flex">
             {links.map(([to, label]) => <NavLink key={to} to={to} end className={linkCls}>{label}</NavLink>)}
           </nav>
           <div className="ml-auto flex items-center gap-1">
-            <button onClick={() => setDark(!dark)} className="rounded-lg p-2 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle theme" title="Toggle theme">
-              {dark ? '☀️' : '🌙'}
+            <button onClick={() => setDark(!dark)} className="border border-slate-200 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider hover:border-slate-900 dark:border-white/15 dark:hover:border-white" aria-label="Toggle theme" title="Toggle theme">
+              {dark ? 'Light' : 'Dark'}
             </button>
             {user ? (
               <>
@@ -94,22 +94,20 @@ export default function Layout() {
                 <Link to="/register" className="btn-primary btn-sm hidden sm:inline-flex">Sign up</Link>
               </>
             )}
-            <button onClick={() => setMenu(!menu)} className="rounded-lg p-2 lg:hidden" aria-label="Menu">☰</button>
+            <button onClick={() => setMenu(!menu)} className="border border-slate-200 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider lg:hidden dark:border-white/15" aria-label="Menu">Menu</button>
           </div>
         </div>
         {menu && (
-          <nav className="flex flex-col gap-1 border-t border-slate-200 p-3 lg:hidden dark:border-slate-800" onClick={() => setMenu(false)}>
-            {links.map(([to, label]) => <NavLink key={to} to={to} end className={linkCls}>{label}</NavLink>)}
+          <nav className="flex flex-col gap-1 border-t border-slate-200 p-3 lg:hidden dark:border-white/10" onClick={() => setMenu(false)}>
+            {links.map(([to, label]) => <NavLink key={to} to={to} end className={({ isActive }) => `px-3 py-2 text-sm font-medium ${isActive ? 'bg-indigo-50 text-indigo-700 dark:bg-white/10 dark:text-white' : ''}`}>{label}</NavLink>)}
             {user && <button onClick={() => { logout(); nav('/'); }} className="btn-outline mt-2">Log out</button>}
           </nav>
         )}
       </header>
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
         <Outlet />
       </main>
-      <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500 dark:border-slate-800">
-        © {new Date().getFullYear()} HireHub · Connecting talent with opportunity
-      </footer>
+      <footer className="mx-auto w-full max-w-7xl px-4 pb-4 text-right text-xs text-slate-400">Made by Vaisnodevi</footer>
     </div>
   );
 }

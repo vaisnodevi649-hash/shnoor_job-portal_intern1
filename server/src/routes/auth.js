@@ -37,7 +37,6 @@ router.post('/login', limiter, wrap(async (req, res) => {
   res.json({ token: signToken(user), user: user.toSafe() });
 }));
 
-// Tokens are stateless, so logging out is handled by the client discarding it.
 router.post('/logout', (req, res) => res.json({ message: 'Logged out' }));
 
 router.get('/me', auth, (req, res) => res.json({ user: req.user.toSafe() }));
@@ -51,8 +50,6 @@ router.post('/forgot-password', limiter, wrap(async (req, res) => {
     user.resetTokenExp = new Date(Date.now() + 30 * 60 * 1000);
     await user.save();
     const link = `${process.env.CLIENT_URL || ''}/reset-password/${raw}`;
-    // No mail service is configured yet. The link is logged, and in demo
-    // mode returned to the client so the flow can be tried end to end.
     console.log(`Password reset link for ${user.email}: ${link}`);
     if (process.env.DEMO_RESET_LINKS === 'true') response.resetLink = `/reset-password/${raw}`;
   }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api, { errMsg, ago } from '../api';
-import { Spinner, Stat, Badge, Match, Logo, JobCard, Empty } from '../components/ui';
+import { Spinner, Stat, Badge, Match, JobCard, Empty } from '../components/ui';
 import { useApp } from '../context';
 
 export default function Dashboard() {
@@ -28,7 +28,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Hi {user.name.split(' ')[0]} 👋</h1>
+        <h1 className="text-2xl font-bold">Welcome back, {user.name.split(' ')[0]}</h1>
         <p className="muted">Here's where your job search stands.</p>
       </div>
 
@@ -51,7 +51,6 @@ export default function Dashboard() {
               <div className="divide-y divide-slate-100 dark:divide-slate-800">
                 {applications.map((a) => a.job && (
                   <div key={a._id} className="flex flex-wrap items-center gap-3 py-3">
-                    <Logo src={a.job.company?.logo} name={a.job.company?.name} size="h-10 w-10" />
                     <div className="min-w-0 flex-1">
                       <Link to={`/jobs/${a.job._id}`} className="font-medium hover:text-indigo-600">{a.job.title}</Link>
                       <p className="muted text-xs">{a.job.company?.name} · applied {ago(a.createdAt)}</p>
@@ -64,7 +63,7 @@ export default function Dashboard() {
                   </div>
                 ))}
               </div>
-            )) : (saved.length === 0 ? <Empty title="No saved jobs">Tap ☆ on any job to save it for later.</Empty> : (
+            )) : (saved.length === 0 ? <Empty title="No saved jobs">Press Save on any job to keep it here.</Empty> : (
               <div className="grid gap-3 md:grid-cols-2">{saved.map((j) => <JobCard key={j._id} job={j} />)}</div>
             ))}
           </div>

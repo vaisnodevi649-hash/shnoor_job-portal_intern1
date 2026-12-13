@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import api, { errMsg, salary, ago } from '../api';
-import { Spinner, Logo, Badge, Match, Modal, JobCard } from '../components/ui';
+import { Spinner, Badge, Match, Modal, JobCard } from '../components/ui';
 import { useApp } from '../context';
 
 function ApplyModal({ job, onClose, onDone }) {
@@ -117,7 +117,6 @@ export default function JobDetail() {
       <div className="space-y-6">
         <div className="card">
           <div className="flex flex-wrap items-start gap-4">
-            <Logo src={c.logo} name={c.name} size="h-16 w-16" />
             <div className="min-w-0 flex-1">
               <h1 className="text-2xl font-bold">{job.title}</h1>
               <Link to={`/companies/${c._id}`} className="link">{c.name}</Link>
@@ -139,7 +138,7 @@ export default function JobDetail() {
             {user?.role === 'seeker' && (application ? (
               <span className="btn-outline cursor-default">Applied · <Badge status={application.status} /></span>
             ) : job.status === 'published' && <button onClick={() => setApplying(true)} className="btn-primary">Apply now</button>)}
-            {user?.role === 'seeker' && <button onClick={toggleSave} className="btn-outline">{data.saved ? '★ Saved' : '☆ Save'}</button>}
+            {user?.role === 'seeker' && <button onClick={toggleSave} className="btn-outline">{data.saved ? 'Saved' : 'Save job'}</button>}
             {user?.role === 'seeker' && <button onClick={() => nav(`/messages/${job.recruiter._id}`)} className="btn-outline">Message recruiter</button>}
             {user && String(user._id) === String(job.recruiter._id) && <Link to={`/recruiter/jobs/${job._id}/edit`} className="btn-outline">Edit job</Link>}
           </div>

@@ -1,4 +1,4 @@
-# HireHub – Job Portal
+# Shnoor Job Portal
 
 A job portal that connects job seekers and recruiters. Seekers build a profile, upload resumes, search and save jobs, apply, and track progress. Recruiters post jobs, review ranked applicants, schedule interviews and see hiring analytics. Admins moderate users, jobs and reported content.
 

@@ -53,7 +53,7 @@ export default function Interviews() {
     const other = recruiter ? i.seeker : i.recruiter;
     return (
       <div className="card flex flex-wrap items-center gap-4">
-        <div className="w-20 rounded-lg bg-indigo-50 p-2 text-center dark:bg-indigo-950">
+        <div className="w-20 border-l-4 border-indigo-600 bg-indigo-50 p-2 text-center dark:bg-indigo-950">
           <p className="text-xs uppercase text-indigo-600">{new Date(i.date).toLocaleDateString(undefined, { month: 'short' })}</p>
           <p className="text-2xl font-bold text-indigo-700 dark:text-indigo-300">{new Date(i.date).getDate()}</p>
         </div>
@@ -61,7 +61,7 @@ export default function Interviews() {
           <p className="font-semibold">{i.job?.title}</p>
           <p className="muted">{recruiter ? 'Candidate' : 'Recruiter'}: {other?.name} · {i.time} · {i.durationMins} min · {i.mode}</p>
           {i.meetingLink && <a href={i.meetingLink} target="_blank" rel="noreferrer" className="link text-sm">{i.meetingLink}</a>}
-          {i.location && <p className="text-sm">📍 {i.location}</p>}
+          {i.location && <p className="text-sm"><b>Location:</b> {i.location}</p>}
           {i.notes && <p className="muted mt-1">{i.notes}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">

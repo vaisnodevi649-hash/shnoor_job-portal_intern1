@@ -1,9 +1,4 @@
-// Resume analysis and job matching.
-// Skills are found with a dictionary lookup, then jobs are scored on skill
-// overlap, experience, stated preferences and overall text similarity.
-
 const SKILLS = [
-  // software
   'javascript', 'typescript', 'python', 'java', 'c', 'c++', 'c#', 'go', 'rust', 'php', 'ruby', 'kotlin', 'swift', 'dart',
   'html', 'css', 'sass', 'tailwind', 'bootstrap', 'react', 'next.js', 'vue', 'angular', 'svelte', 'redux',
   'node.js', 'express', 'django', 'flask', 'fastapi', 'spring', 'spring boot', '.net', 'laravel', 'rails',
@@ -11,23 +6,17 @@ const SKILLS = [
   'sql', 'mysql', 'postgresql', 'mongodb', 'redis', 'firebase', 'graphql', 'rest api', 'microservices',
   'aws', 'azure', 'gcp', 'docker', 'kubernetes', 'terraform', 'jenkins', 'ci/cd', 'linux', 'git', 'github',
   'jest', 'cypress', 'selenium', 'unit testing', 'agile', 'scrum', 'jira', 'system design', 'data structures', 'algorithms',
-  // data
   'machine learning', 'deep learning', 'nlp', 'computer vision', 'tensorflow', 'pytorch', 'keras', 'scikit-learn',
   'pandas', 'numpy', 'matplotlib', 'statistics', 'r', 'tableau', 'power bi', 'excel', 'data analysis',
   'data visualization', 'big data', 'spark', 'hadoop', 'etl', 'airflow', 'llm', 'generative ai',
-  // design
   'figma', 'adobe xd', 'sketch', 'photoshop', 'illustrator', 'ui design', 'ux design', 'ux research',
   'wireframing', 'prototyping', 'typography', 'branding', 'motion design',
-  // marketing
   'seo', 'sem', 'google ads', 'google analytics', 'social media marketing', 'content marketing', 'email marketing',
   'copywriting', 'market research', 'hubspot', 'brand strategy', 'performance marketing',
-  // finance
   'accounting', 'financial analysis', 'financial modeling', 'budgeting', 'forecasting', 'taxation', 'auditing',
   'tally', 'gst', 'quickbooks', 'investment analysis', 'risk management', 'valuation',
-  // hr
   'recruitment', 'talent acquisition', 'onboarding', 'payroll', 'employee relations', 'hr policies',
   'performance management', 'hris', 'training and development', 'compensation',
-  // soft
   'communication', 'leadership', 'teamwork', 'problem solving', 'project management', 'negotiation', 'presentation',
 ];
 
@@ -50,8 +39,6 @@ const norm = (s) => {
 function extractSkills(text) {
   if (!text) return [];
   const found = new Set();
-  // Single letters like "c" and "r" cause false positives in prose, so only
-  // count them when they appear in a list-like context.
   for (const [s, re] of SKILL_PATTERNS) {
     if (s.length === 1) {
       if (new RegExp(`(^|[,|•/\\n:])\\s*${s}\\s*([,|•/\\n]|$)`, 'im').test(text)) found.add(s);
@@ -119,11 +106,11 @@ function analyzeResume(text) {
   }
 
   let score = 0;
-  score += Object.values(sections).filter(Boolean).length * 8; // up to 48
-  score += Math.min(skills.length, 12) * 2; // up to 24
-  score += Object.values(contact).filter(Boolean).length * 3; // up to 12
-  score += Math.min(quantified, 4) * 2; // up to 8
-  score += Math.min(actionVerbs, 4) * 2; // up to 8
+  score += Object.values(sections).filter(Boolean).length * 8;
+  score += Math.min(skills.length, 12) * 2;
+  score += Object.values(contact).filter(Boolean).length * 3;
+  score += Math.min(quantified, 4) * 2;
+  score += Math.min(actionVerbs, 4) * 2;
   score = text ? Math.min(100, score) : 0;
 
   return { score, wordCount: words, skills, qualifications, experienceYears, sections, contact, suggestions };
@@ -144,7 +131,6 @@ function cosine(a, b) {
   return d ? dot / d : 0;
 }
 
-// Build one picture of the candidate from their profile and primary resume.
 function candidateProfile(user, resumeText = '') {
   const skills = new Set((user.skills || []).map(norm));
   extractSkills(resumeText).forEach((s) => skills.add(s));

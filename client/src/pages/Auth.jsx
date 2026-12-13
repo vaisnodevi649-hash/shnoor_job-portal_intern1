@@ -82,7 +82,7 @@ export function Register() {
         <div className="grid grid-cols-2 gap-2">
           {[['seeker', "I'm looking for a job"], ['recruiter', "I'm hiring"]].map(([r, label]) => (
             <button type="button" key={r} onClick={() => setForm({ ...form, role: r })}
-              className={`rounded-lg border p-3 text-sm font-medium ${form.role === r ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'border-slate-300 dark:border-slate-700'}`}>{label}</button>
+              className={`border p-3 text-sm font-semibold ${form.role === r ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300' : 'border-slate-300 dark:border-slate-700'}`}>{label}</button>
           ))}
         </div>
         {error && <p className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950 dark:text-rose-300">{error}</p>}

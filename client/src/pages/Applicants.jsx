@@ -26,7 +26,7 @@ function ProfileModal({ app, onClose }) {
       {!u ? <Spinner /> : (
         <div className="space-y-4 text-sm">
           <p className="muted">{u.headline} · {u.location} · {u.experienceYears || 0} yrs experience</p>
-          <p>📧 {u.email} {u.phone && <>· 📞 {u.phone}</>}</p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1"><span><b>Email:</b> {u.email}</span>{u.phone && <span><b>Phone:</b> {u.phone}</span>}</p>
           {u.bio && <p>{u.bio}</p>}
           <div className="flex flex-wrap gap-1">{(u.skills || []).map((s) => <span key={s} className="chip">{s}</span>)}</div>
           {u.education?.length > 0 && <div><p className="font-medium">Education</p>{u.education.map((e, i) => <p key={i}>{e.degree} {e.field}, {e.school} ({e.startYear}–{e.endYear})</p>)}</div>}
@@ -119,7 +119,6 @@ export function Applicants() {
   );
 }
 
-// Every candidate across all of the recruiter's jobs, filterable by stage.
 export function Candidates() {
   const [list, setList] = useState(null);
   const [status, setStatus] = useState('Shortlisted');

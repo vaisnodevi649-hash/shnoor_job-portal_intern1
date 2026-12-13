@@ -1,7 +1,6 @@
 const User = require('../models/User');
 const { candidateProfile } = require('./matcher');
 
-// Load a seeker together with the text of their primary resume.
 async function loadCandidate(userId) {
   const user = await User.findById(userId).select('+resumes.text');
   if (!user) return null;

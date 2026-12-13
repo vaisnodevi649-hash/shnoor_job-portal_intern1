@@ -1,4 +1,3 @@
-// Company profiles, reviews and content reports.
 const router = require('express').Router();
 const mongoose = require('mongoose');
 const Company = require('../models/Company');
@@ -53,7 +52,6 @@ router.get('/:id', wrap(async (req, res) => {
   res.json({ company, jobs, reviews, ...(rate[String(company._id)] || { rating: null, reviewCount: 0 }) });
 }));
 
-// One review per user per company; posting again updates it.
 router.post('/:id/reviews', auth, requireRole('seeker'), wrap(async (req, res) => {
   const { rating, title, comment, interviewExperience } = req.body;
   const r = Number(rating);

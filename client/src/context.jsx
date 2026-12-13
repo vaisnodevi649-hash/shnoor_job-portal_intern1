@@ -28,7 +28,6 @@ export function AppProvider({ children }) {
     api.get('/auth/me').then((r) => setUser(r.data.user)).catch(() => localStorage.removeItem('token')).finally(() => setLoading(false));
   }, []);
 
-  // Live notifications while signed in.
   useEffect(() => {
     if (!user) return;
     api.get('/messages/notifications').then((r) => setUnread(r.data.unread)).catch(() => {});

@@ -1,4 +1,3 @@
-// Applications and interview scheduling.
 const router = require('express').Router();
 const Application = require('../models/Application');
 const Interview = require('../models/Interview');
@@ -11,7 +10,6 @@ const { notify } = require('../services/notify');
 
 router.use(auth);
 
-// ---- Applications ----
 router.post('/', requireRole('seeker'), wrap(async (req, res) => {
   const { jobId, resumeId, coverLetter } = req.body;
   const job = await Job.findById(jobId);
@@ -35,7 +33,6 @@ router.get('/mine', requireRole('seeker'), wrap(async (req, res) => {
   res.json(apps);
 }));
 
-// All applications across a recruiter's jobs, e.g. ?status=Shortlisted
 router.get('/received', requireRole('recruiter'), wrap(async (req, res) => {
   const filter = { recruiter: req.user._id };
   if (req.query.status) filter.status = req.query.status;
@@ -66,7 +63,6 @@ router.delete('/:id', requireRole('seeker'), wrap(async (req, res) => {
   res.json({ message: 'Application withdrawn' });
 }));
 
-// ---- Interviews ----
 const INTERVIEW_FIELDS = ['date', 'time', 'durationMins', 'mode', 'meetingLink', 'location', 'notes', 'status'];
 const pick = (b) => Object.fromEntries(INTERVIEW_FIELDS.filter((f) => b[f] !== undefined).map((f) => [f, b[f]]));
 

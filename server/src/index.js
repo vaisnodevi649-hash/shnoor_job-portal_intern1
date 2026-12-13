@@ -16,7 +16,6 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: process.env.CLIENT_URL || true } });
 setIO(io);
 
-// Each signed-in socket joins a room named after its user id.
 io.use((socket, next) => {
   try {
     socket.userId = jwt.verify(socket.handshake.auth.token, SECRET()).id;
@@ -41,8 +40,6 @@ app.use('/api/companies', require('./routes/companies'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api', (req, res) => res.status(404).json({ message: 'Not found' }));
 
-// In production the built React app is served from here too, so the whole
-// project deploys as a single service.
 const clientDist = path.join(__dirname, '..', '..', 'client', 'dist');
 if (fs.existsSync(clientDist)) {
   app.use(express.static(clientDist));

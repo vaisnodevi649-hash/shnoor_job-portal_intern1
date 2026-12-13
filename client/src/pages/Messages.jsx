@@ -21,13 +21,12 @@ export default function Messages() {
     api.get(`/messages/${userId}`).then((r) => { setThread(r.data); loadConvos(); }).catch((e) => notify(errMsg(e), 'error'));
   }, [userId, notify]);
 
-  // New messages arrive over the socket.
   useEffect(() => {
     if (!socket) return;
     const onMsg = (m) => {
       if (String(m.from) === userId) {
         setThread((t) => (t ? { ...t, messages: [...t.messages, m] } : t));
-        api.get(`/messages/${userId}`); // marks as read
+        api.get(`/messages/${userId}`);
       }
       loadConvos();
     };
@@ -78,7 +77,7 @@ export default function Messages() {
               </div>
             </div>
             <div className="flex-1 space-y-2 overflow-y-auto p-4">
-              {thread.messages.length === 0 && <p className="muted text-center">Say hello 👋</p>}
+              {thread.messages.length === 0 && <p className="muted text-center">No messages yet. Say hello.</p>}
               {thread.messages.map((m) => {
                 const mine = String(m.from) === String(user._id);
                 return (

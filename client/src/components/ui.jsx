@@ -7,7 +7,7 @@ export const Spinner = () => (
 );
 
 export const Empty = ({ title, children }) => (
-  <div className="rounded-xl border border-dashed border-slate-300 p-8 text-center dark:border-slate-700">
+  <div className="rounded-lg border border-dashed border-slate-300 p-8 text-center dark:border-slate-700">
     <p className="font-medium">{title}</p>
     {children && <div className="muted mt-1">{children}</div>}
   </div>
@@ -31,36 +31,33 @@ const STATUS_COLORS = {
   dismissed: 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
 };
 export const Badge = ({ status }) => (
-  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${STATUS_COLORS[status] || 'bg-slate-100'}`}>{status}</span>
+  <span className={`rounded-sm px-2 py-0.5 text-xs font-semibold capitalize ${STATUS_COLORS[status] || 'bg-slate-100'}`}>{status}</span>
 );
 
 export const Match = ({ score }) => {
   if (score == null) return null;
   const c = score >= 70 ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-900/30' : score >= 45 ? 'text-amber-600 bg-amber-50 dark:bg-amber-900/30' : 'text-slate-500 bg-slate-100 dark:bg-slate-800';
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${c}`}>{score}% match</span>;
+  return <span className={`rounded-sm px-2 py-0.5 text-xs font-semibold ${c}`}>{score}% match</span>;
 };
 
-export const Logo = ({ src, name, size = 'h-12 w-12' }) =>
-  src ? <img src={src} alt="" className={`${size} shrink-0 rounded-lg object-cover`} /> : (
-    <div className={`${size} flex shrink-0 items-center justify-center rounded-lg bg-indigo-100 font-bold text-indigo-700`}>{(name || '?')[0]}</div>
-  );
-
-export const Stars = ({ value = 0, onChange }) => (
-  <span className="inline-flex">
+export const Stars = ({ value = 0, onChange }) => onChange ? (
+  <span className="inline-flex gap-1">
     {[1, 2, 3, 4, 5].map((n) => (
-      <button key={n} type="button" disabled={!onChange} onClick={() => onChange?.(n)}
-        className={`text-lg leading-none ${n <= Math.round(value) ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'} ${onChange ? 'cursor-pointer' : 'cursor-default'}`}>★</button>
+      <button key={n} type="button" onClick={() => onChange(n)}
+        className={`h-8 w-8 border text-sm font-semibold transition ${n <= value ? 'border-amber-500 bg-amber-400 text-stone-900' : 'border-stone-300 hover:border-stone-900 dark:border-white/20'}`}>{n}</button>
     ))}
   </span>
+) : (
+  <span className="text-sm font-semibold text-amber-600 dark:text-amber-400">{Number(value).toFixed(1)} / 5</span>
 );
 
 export function Modal({ title, onClose, children }) {
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm" onClick={onClose}>
       <div className="card max-h-[90vh] w-full max-w-lg overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-semibold">{title}</h3>
-          <button onClick={onClose} className="text-2xl leading-none text-slate-400 hover:text-slate-600">×</button>
+          <button onClick={onClose} className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white" >Close</button>
         </div>
         {children}
       </div>
@@ -68,7 +65,6 @@ export function Modal({ title, onClose, children }) {
   );
 }
 
-// Type a value and press Enter or comma to add it.
 export function TagInput({ value = [], onChange, placeholder }) {
   const [text, setText] = useState('');
   const add = () => {
@@ -91,17 +87,16 @@ export function TagInput({ value = [], onChange, placeholder }) {
 export function JobCard({ job, saved, onSave }) {
   const c = job.company || {};
   return (
-    <div className="card flex gap-4 transition hover:border-indigo-300 dark:hover:border-indigo-700">
-      <Logo src={c.logo} name={c.name} />
+    <div className="card flex gap-4 border-l-4 border-l-indigo-600 transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:hover:border-white/25">
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <Link to={`/jobs/${job._id}`} className="font-semibold hover:text-indigo-600">{job.title}</Link>
+            <Link to={`/jobs/${job._id}`} className="font-semibold text-slate-900 hover:text-indigo-600 dark:text-white">{job.title}</Link>
             <p className="muted truncate">{c.name} · {job.location}</p>
           </div>
           {onSave && (
-            <button onClick={() => onSave(job._id)} title={saved ? 'Remove from saved' : 'Save job'} className={`text-xl ${saved ? 'text-indigo-600' : 'text-slate-300 hover:text-indigo-400'}`}>
-              {saved ? '★' : '☆'}
+            <button onClick={() => onSave(job._id)} className={`shrink-0 border px-2 py-0.5 text-xs font-semibold transition ${saved ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300 text-slate-600 hover:border-slate-900 dark:border-white/20 dark:text-slate-300'}`}>
+              {saved ? 'Saved' : 'Save'}
             </button>
           )}
         </div>
@@ -122,8 +117,8 @@ export function JobCard({ job, saved, onSave }) {
 
 export const Stat = ({ label, value, hint }) => (
   <div className="card">
-    <p className="muted">{label}</p>
-    <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">{value}</p>
+    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{label}</p>
+    <p className="mt-1 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{value}</p>
     {hint && <p className="muted mt-1 text-xs">{hint}</p>}
   </div>
 );

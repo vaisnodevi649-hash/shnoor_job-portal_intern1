@@ -26,7 +26,6 @@ async function canEdit(user, job) {
   return user.role === 'admin' || String(job.recruiter) === String(user._id);
 }
 
-// Tell seekers about a newly published job if it matches their skills or preferred category.
 async function announce(job) {
   const seekers = await User.find({
     role: 'seeker', isActive: true,
@@ -36,7 +35,6 @@ async function announce(job) {
   await notifyMany(seekers.map((s) => s._id), 'job', `New job that fits you: ${job.title} at ${company ? company.name : 'a company'}`, `/jobs/${job._id}`);
 }
 
-// ---- Search ----
 router.get('/', optionalAuth, wrap(async (req, res) => {
   const { q, category, location, company, skills, salaryMin, salaryMax, experience, type, workMode, posted, sort = 'newest' } = req.query;
   const page = Math.max(1, Number(req.query.page) || 1);
@@ -87,7 +85,6 @@ router.get('/categories', wrap(async (req, res) => {
 
 router.get('/meta', (req, res) => res.json({ categories: Job.CATEGORIES, employmentTypes: Job.EMPLOYMENT_TYPES, workModes: Job.WORK_MODES }));
 
-// Recruiter's own postings with application counts.
 router.get('/mine', auth, requireRole('recruiter'), wrap(async (req, res) => {
   const jobs = await Job.find({ recruiter: req.user._id }).sort({ createdAt: -1 }).lean();
   const counts = await Application.aggregate([
@@ -159,7 +156,6 @@ router.delete('/:id', auth, requireRole('recruiter', 'admin'), wrap(async (req, 
   res.json({ message: 'Job deleted' });
 }));
 
-// Applicants for one job, ranked by match score.
 router.get('/:id/applicants', auth, requireRole('recruiter', 'admin'), wrap(async (req, res) => {
   const job = await Job.findById(req.params.id);
   if (!job) return res.status(404).json({ message: 'Job not found' });
