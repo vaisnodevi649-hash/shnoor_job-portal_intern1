@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import api, { errMsg } from '../api';
 import { useApp } from '../context';
+import { PasswordInput } from '../components/ui';
 
 const HOME = { seeker: '/dashboard', recruiter: '/recruiter', admin: '/admin' };
 
@@ -44,7 +45,7 @@ export function Login() {
       <form onSubmit={submit} className="space-y-4">
         {error && <p className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950 dark:text-rose-300">{error}</p>}
         <div><label className="label">Email</label><input type="email" required className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
-        <div><label className="label">Password</label><input type="password" required className="input" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></div>
+        <div><label className="label">Password</label><PasswordInput required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></div>
         <div className="text-right"><Link to="/forgot-password" className="link text-sm">Forgot password?</Link></div>
         <button disabled={busy} className="btn-primary w-full">{busy ? 'Signing in…' : 'Log in'}</button>
       </form>
@@ -88,7 +89,7 @@ export function Register() {
         {error && <p className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950 dark:text-rose-300">{error}</p>}
         <div><label className="label">Full name</label><input required className="input" value={form.name} onChange={set('name')} /></div>
         <div><label className="label">Email</label><input type="email" required className="input" value={form.email} onChange={set('email')} /></div>
-        <div><label className="label">Password</label><input type="password" required minLength={6} className="input" value={form.password} onChange={set('password')} /><p className="muted mt-1 text-xs">At least 6 characters</p></div>
+        <div><label className="label">Password</label><PasswordInput required minLength={6} value={form.password} onChange={set('password')} /><p className="muted mt-1 text-xs">At least 6 characters</p></div>
         {form.role === 'recruiter' && <div><label className="label">Company name</label><input required className="input" value={form.companyName} onChange={set('companyName')} /></div>}
         <button disabled={busy} className="btn-primary w-full">{busy ? 'Creating account…' : 'Create account'}</button>
       </form>
@@ -158,7 +159,7 @@ export function ResetPassword() {
     <Shell title="Choose a new password">
       <form onSubmit={submit} className="space-y-4">
         {error && <p className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-        <input type="password" required minLength={6} className="input" placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <PasswordInput required minLength={6} placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} />
         <button className="btn-primary w-full">Update password</button>
       </form>
     </Shell>

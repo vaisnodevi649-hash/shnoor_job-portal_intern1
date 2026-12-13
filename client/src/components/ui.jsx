@@ -122,3 +122,16 @@ export const Stat = ({ label, value, hint }) => (
     {hint && <p className="muted mt-1 text-xs">{hint}</p>}
   </div>
 );
+
+export function PasswordInput(props) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <input {...props} type={show ? 'text' : 'password'} className="input pr-16" />
+      <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}
+        className="absolute inset-y-0 right-0 px-3 text-xs font-semibold uppercase tracking-wider text-indigo-600 hover:text-indigo-800 dark:text-indigo-400">
+        {show ? 'Hide' : 'Show'}
+      </button>
+    </div>
+  );
+}
